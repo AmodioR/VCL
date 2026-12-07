@@ -5,6 +5,10 @@
 
 :root {
   --max: 1180px;
+  /* VCL 2.2: restrained rounding, not additional card containers. */
+  --vcl-radius-control: 8px;
+  --vcl-radius-surface: 12px;
+  --vcl-radius-panel: 18px;
   --vcl-header-top: 18px;
   --vcl-header-height: 74px;
   --vcl-header-gutter: 16px;
@@ -200,7 +204,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   padding: 0 18px;
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   color: #fff;
   background: rgba(255,255,255,.025);
   font-size: 12px;
@@ -426,6 +430,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   text-transform: uppercase;
   border: 1px solid transparent;
   transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+  border-radius: var(--vcl-radius-control);
 }
 
 .home-page--v2 .home-button span,
@@ -455,6 +460,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   padding-inline: 4px;
   border-bottom: 1px solid rgba(36,157,255,.5);
   color: rgba(243,246,250,.78);
+  border-radius: 0;
 }
 
 .home-page--v2 .home-button--text:hover {
@@ -658,6 +664,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   border: 1px solid var(--vcl-line-strong);
   background: var(--vcl-gunmetal);
   box-shadow: 0 28px 80px rgba(0,0,0,.34);
+  border-radius: var(--vcl-radius-panel);
 }
 
 .home-page--v2 .home-championship__visual::before {
@@ -1521,6 +1528,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   letter-spacing: .09em;
   text-transform: uppercase;
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  border-radius: var(--vcl-radius-control);
 }
 
 .tournament-action-v2 span {
@@ -2191,7 +2199,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
 .registration-submit-v2 button,
 .signup-page--v2 .registration-add-my-player {
   min-height: 48px;
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .085em;
@@ -2305,7 +2313,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   min-height: 50px;
   padding: 0 14px;
   border: 1px solid var(--vcl-line);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   outline: none;
   color: var(--vcl-text);
   background: rgba(255,255,255,.018);
@@ -2436,7 +2444,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
 .signup-page--v2 .registration-player-suggestions {
   z-index: 40;
   border: 1px solid var(--vcl-line-strong);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-surface);
   background: #0a1018;
   box-shadow: 0 18px 46px rgba(0,0,0,.45);
 }
@@ -2836,7 +2844,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   flex: 0 0 auto;
   padding: 11px 16px;
   border: 1px solid rgba(36, 157, 255, 0.26);
-  border-radius: 8px;
+  border-radius: var(--vcl-radius-control);
   background: rgba(36, 157, 255, 0.06);
   color: var(--vcl-blue);
   font-size: 0.74rem;
@@ -3226,7 +3234,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   padding: 0 16px;
   border: 0;
   border-bottom: 1px solid rgba(150,176,206,.22);
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--vcl-radius-control);
   color: var(--vcl-text);
   background: #0c131d;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.018);
@@ -3271,7 +3279,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   margin-right: 14px;
   padding: 0 15px;
   border: 0;
-  border-radius: 3px;
+  border-radius: var(--vcl-radius-control);
   color: #dce8f5;
   background: rgba(36,157,255,.11);
   font-size: 9px;
@@ -3349,7 +3357,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   margin-top: 4px;
   border: 0;
   border-bottom: 1px solid rgba(36,157,255,.28);
-  border-radius: 3px;
+  border-radius: var(--vcl-radius-surface);
   background: #0d1621;
 }
 
@@ -3388,7 +3396,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
 .team-registration-page--v4 .registration-submit-v2 button,
 .team-registration-page--v4 .registration-add-my-player {
   min-height: 50px;
-  border-radius: 3px;
+  border-radius: var(--vcl-radius-control);
 }
 
 .team-registration-page--v4 .registration-next-v2,
@@ -3580,7 +3588,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   min-height: 50px;
   padding: 0 22px;
   border: 1px solid rgba(96,174,255,.38);
-  border-radius: 2px;
+  border-radius: var(--vcl-radius-control);
   color: #eef7ff;
   background: rgba(36,157,255,.075);
   text-decoration: none;
@@ -4198,7 +4206,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   min-height: 50px;
   padding: 0 22px;
   border: 1px solid rgba(96,174,255,.38);
-  border-radius: 2px;
+  border-radius: var(--vcl-radius-control);
   color: #eef7ff;
   background: rgba(36,157,255,.075);
   text-decoration: none;
@@ -4406,7 +4414,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   padding: 0 12px;
   border: 0;
   border-bottom: 1px solid rgba(150,176,206,.16);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   color: #b7c2cf;
   background: transparent;
   font-size: 9px;
@@ -4685,7 +4693,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   min-height: 50px;
   padding: 0 22px;
   border: 1px solid rgba(96,174,255,.48);
-  border-radius: 2px;
+  border-radius: var(--vcl-radius-control);
   color: #fff;
   background: linear-gradient(135deg, #1879e3, #2362cc);
   box-shadow: 0 14px 34px rgba(17,103,220,.14);
@@ -6430,6 +6438,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   text-transform: uppercase;
   text-decoration: none;
   transition: transform .18s ease, border-color .18s ease, background .18s ease;
+  border-radius: var(--vcl-radius-control);
 }
 
 .about2-button span { color: var(--about-electric); font-size: .95rem; }
@@ -6769,7 +6778,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   padding: 0 17px;
   border: 0;
   border-bottom: 1px solid rgba(126,171,222,.28);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   outline: 0;
   color: #f3f6fa;
   background: rgba(15,23,33,.74);
@@ -6804,7 +6813,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   margin-top: 4px;
   padding: 0 20px;
   border: 1px solid rgba(96,174,255,.52);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   color: #fff;
   background: linear-gradient(135deg, #176df1, #225dca);
   box-shadow: 0 12px 30px rgba(23,109,241,.16);
@@ -7609,6 +7618,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
     linear-gradient(145deg, #0a1727, #102036);
   color: #f4f7fb;
   box-shadow: 0 24px 64px rgba(30,52,80,.13);
+  border-radius: var(--vcl-radius-panel);
 }
 
 .theme-light-canvas .login-access-v2::before {
@@ -8270,7 +8280,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   width: 100%;
   border: 0;
   border-bottom: 1px solid var(--account-line-strong);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   outline: 0;
   color: var(--account-ink);
   background: #fff;
@@ -8363,6 +8373,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   color: var(--account-ink);
   background: #fff;
   box-shadow: 0 28px 90px rgba(15,35,60,.2);
+  border-radius: var(--vcl-radius-panel);
 }
 .account-team-dialog::backdrop { background: rgba(3,12,22,.62); backdrop-filter: blur(5px); }
 .account-team-dialog__panel { padding: 30px; }
@@ -9313,7 +9324,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   min-height: 48px;
   padding: 11px 13px;
   border: 1px solid rgba(16,24,40,.12);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   outline: 0;
   color: var(--admin-ink);
   background: rgba(255,255,255,.76);
@@ -9367,7 +9378,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   min-height: 38px;
   padding: 0 13px;
   border: 1px solid rgba(31,111,235,.25);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   color: var(--admin-blue);
   background: transparent;
   font-size: .64rem;
@@ -10926,7 +10937,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   min-height: 40px;
   padding: 0 15px;
   border: 1px solid rgba(31,111,235,.25);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   background: transparent;
   color: var(--td-blue);
   font-size: .64rem;
@@ -11047,7 +11058,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   padding: 12px 2px;
   border: 0;
   border-bottom: 1px solid rgba(15,27,42,.22);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   outline: none;
   background: transparent;
   color: var(--td-ink);
@@ -11925,6 +11936,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
     radial-gradient(circle at 25% 40%, rgba(201,150,47,.08), transparent 35%),
     linear-gradient(135deg, #081321, #0d1a2a 62%, #111d2d);
   box-shadow: 0 30px 80px rgba(8, 19, 33, .15);
+  border-radius: var(--vcl-radius-panel);
 }
 
 .champions-feature__copy {
@@ -12032,6 +12044,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   color: #101828;
   background: linear-gradient(135deg, #e0b653, #c8942d);
   box-shadow: 0 12px 30px rgba(201,150,47,.16);
+  border-radius: var(--vcl-radius-control);
 }
 
 .championship-button:hover,
@@ -12246,6 +12259,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   border: 1px solid rgba(31,111,235,.13);
   background: rgba(255,255,255,.74);
   box-shadow: 0 22px 56px rgba(15,44,78,.075);
+  border-radius: var(--vcl-radius-panel);
 }
 
 .player-signup-access-v2::before {
@@ -12298,7 +12312,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   padding: 0 16px;
   border: 0;
   border-bottom: 1px solid #cbd5e1;
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   outline: 0;
   color: #101828;
   background: #fff;
@@ -12371,6 +12385,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   text-transform: uppercase;
   cursor: pointer;
   transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+  border-radius: var(--vcl-radius-control);
 }
 
 .player-signup-submit-v2:hover {
@@ -12596,6 +12611,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   border-color: rgba(31,111,235,.18);
   background: linear-gradient(135deg, #0b1726, #111f31);
   box-shadow: 0 22px 54px rgba(9,22,38,.12);
+  border-radius: var(--vcl-radius-panel);
 }
 
 .tournament-detail-page--v3 .tournament-entry-panel-v2__copy h2,
@@ -12835,6 +12851,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   border: 1px solid rgba(16,24,40,.11);
   background: #fff;
   box-shadow: 0 12px 28px rgba(15,44,78,.045);
+  border-radius: var(--vcl-radius-surface);
 }
 
 .tournament-detail-page--v3 .tournament-match-card--live {

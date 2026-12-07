@@ -165,6 +165,7 @@ html { scrollbar-gutter: stable; }
   font-weight: 750;
   text-align: left;
   cursor: pointer;
+  border-radius: var(--vcl-radius-control);
 }
 
 .nav-account-menu__link span:last-child {
@@ -597,6 +598,7 @@ html { scrollbar-gutter: stable; }
   border: 1px solid var(--v4-line);
   background: rgba(255,255,255,.9);
   box-shadow: 0 16px 44px rgba(36,67,100,.05);
+  border-radius: var(--vcl-radius-surface);
 }
 
 .account-v4-card-heading {
@@ -650,6 +652,7 @@ html { scrollbar-gutter: stable; }
   color: #132136;
   border-color: #c8d5e4;
   background: #fbfcfe;
+  border-radius: var(--vcl-radius-control);
 }
 
 .account-dashboard-v4 .account-fields-v2 textarea,
