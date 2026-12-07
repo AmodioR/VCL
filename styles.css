@@ -92,23 +92,43 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   transform: translateX(-50%);
   width: var(--vcl-header-width);
   z-index: 1000;
-  border: 1px solid rgba(148,185,231,.24);
-  border-radius: 16px;
-  background: rgba(8,19,34,.94);
-  box-shadow: 0 12px 34px rgba(3,10,20,.20), inset 0 1px 0 rgba(255,255,255,.06);
+  border: 1px solid rgba(210,232,255,.28);
+  border-radius: 999px;
+  background: rgba(12,26,45,.94);
+  background-clip: padding-box;
+  box-shadow:
+    0 12px 36px rgba(3,10,20,.24),
+    0 2px 6px rgba(3,10,20,.15),
+    inset 0 1px 1px rgba(255,255,255,.48),
+    inset 0 -1px 1px rgba(189,220,255,.19),
+    inset 2px 0 5px rgba(207,232,255,.13),
+    inset -2px 0 5px rgba(207,232,255,.10);
   color-scheme: dark;
   color: #f7fbff;
   transition: background .22s ease, box-shadow .22s ease;
 }
 @supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
   .site-header {
-    background: rgba(8,19,34,.80);
-    backdrop-filter: blur(20px) saturate(1.2);
-    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(201,226,255,.15), transparent 40%),
+      linear-gradient(180deg, rgba(152,190,235,.12), transparent 48%, rgba(145,188,240,.07)),
+      rgba(7,19,36,.57);
+    backdrop-filter: blur(32px) saturate(1.65);
+    -webkit-backdrop-filter: blur(32px) saturate(1.65);
   }
   .site-header.is-scrolled {
-    background: rgba(8,19,34,.92);
-    box-shadow: 0 16px 38px rgba(3,10,20,.25), inset 0 1px 0 rgba(255,255,255,.06);
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(201,226,255,.14), transparent 40%),
+      linear-gradient(180deg, rgba(152,190,235,.12), transparent 48%, rgba(145,188,240,.07)),
+      rgba(7,19,36,.65);
+  }
+  /* Respect platform transparency preferences where available. */
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header, .site-header.is-scrolled {
+      background: #14253c;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -142,7 +162,8 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   align-items: center;
   min-height: 40px;
   padding: 0 12px;
-  color: #c1ccda;
+  color: #eef4fc;
+  text-shadow: 0 1px 3px rgba(0,8,22,.55);
   font-size: .72rem;
   font-weight: 800;
   letter-spacing: .13em;
@@ -167,6 +188,10 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
 .nav-links a:hover::after,
 .nav-links a.active::after { transform: scaleX(1); }
 .nav-actions { display: flex; align-items: center; gap: 14px; }
+.site-header .nav-actions .btn,
+.site-header .menu-toggle {
+  border-radius: 999px;
+}
 
 .btn {
   position: relative;
@@ -284,10 +309,10 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
     max-height: calc(100dvh - var(--vcl-header-bottom) - 24px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: #0c192a;
-    border: 1px solid rgba(148,185,231,.24);
-    border-radius: 12px;
-    box-shadow: 0 16px 34px rgba(3,10,20,.24);
+    background: linear-gradient(145deg, rgba(164,201,245,.13), transparent 60%), #14243a;
+    border: 1px solid rgba(210,232,255,.28);
+    border-radius: 26px;
+    box-shadow: 0 16px 34px rgba(3,10,20,.24), inset 0 1px 1px rgba(255,255,255,.32), inset 0 -1px 1px rgba(189,220,255,.15);
   }
   .nav-links.open { display: flex; }
   .nav-links a { flex-shrink: 0; min-height: 48px; padding: 0 16px; border-bottom: 1px solid rgba(126,171,222,.09); }
@@ -298,7 +323,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
 @media (max-width: 620px) {
   :root { --vcl-header-top: 10px; --vcl-header-height: 64px; --vcl-header-gutter: 10px; }
   .container { width: min(var(--max), calc(100% - 28px)); }
-  .site-header { border-radius: 12px; }
+  .site-header { border-radius: 999px; }
   .site-header .nav-actions { gap: 8px; }
   .site-header .brand--logo-only img, .site-header .brand img { width: 100px; }
   .desktop-only { display: none !important; }
@@ -6574,7 +6599,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
 
 @media (max-width: 620px) {
   .site-header .container.nav {
-    width: calc(100% - 20px);
+    width: calc(100% - 28px);
   }
   .site-header .nav { gap: 8px; }
 
@@ -6966,7 +6991,7 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
 }
 
 .theme-light-canvas .nav-links a {
-  color: #c1ccda;
+  color: #eef4fc;
 }
 
 .theme-light-canvas .nav-links a:hover,

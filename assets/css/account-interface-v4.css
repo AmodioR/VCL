@@ -110,10 +110,10 @@ html { scrollbar-gutter: stable; }
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 8px;
-  border-radius: 12px;
-  border: 1px solid rgba(126,171,222,.2);
-  background: rgba(8,14,22,.98);
-  box-shadow: 0 22px 54px rgba(0,0,0,.34);
+  border-radius: 26px;
+  border: 1px solid rgba(210,232,255,.28);
+  background: linear-gradient(145deg, rgba(164,201,245,.13), transparent 60%), #14243a;
+  box-shadow: 0 22px 54px rgba(0,0,0,.30), inset 0 1px 1px rgba(255,255,255,.32), inset 0 -1px 1px rgba(189,220,255,.15);
   backdrop-filter: blur(18px);
 }
 
