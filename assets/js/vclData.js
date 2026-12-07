@@ -1368,6 +1368,26 @@ async captainRemoveRosterMember(teamMemberId) {
       return [];
     },
 
+    async getSeasonLeaderboard(seasonId) {
+      const pageSize = 1000;
+      const rows = [];
+
+      for (let offset = 0; ; offset += pageSize) {
+        const { data, error } = await db
+          .from("public_vcl_season_leaderboard_view")
+          .select("*")
+          .eq("season_id", seasonId)
+          .order("leaderboard_rank", { ascending: true })
+          .range(offset, offset + pageSize - 1);
+
+        if (error) throw error;
+        rows.push(...data);
+        if (data.length < pageSize) {
+          return rows.map((row, index) => normalizeLeaderboardRow(row, index + 1));
+        }
+      }
+    },
+
     async getTeamIdentities() {
       const { data, error } = await db
         .from("teams")

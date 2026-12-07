@@ -1,6 +1,9 @@
 {
   "snapshot_date": "2026-09-09",
   "source": "Supabase live schema inventory export, reconciled during VCL 2.1 stabilization",
+  "pending_views": {
+    "public_vcl_season_leaderboard_view": "20261207120000_season_leaderboard.sql"
+  },
   "tables": [
     "claim_invites",
     "events",

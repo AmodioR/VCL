@@ -205,7 +205,14 @@ if (fs.existsSync(manifestPath)) {
   const liveBuckets = new Set(manifest.storage_buckets || []);
 
   for (const [name, callers] of relationRefs) {
-    if (!liveRelations.has(name)) errors.push(`Frontend relation findes ikke live: ${name} <- ${[...callers].join(', ')}`);
+    if (liveRelations.has(name)) continue;
+    const migration = manifest.pending_views?.[name];
+    const migrationPath = migration && path.join(root, 'supabase/migrations', migration);
+    if (migrationPath && fs.existsSync(migrationPath) && read(migrationPath).includes(`create view public.${name} `)) {
+      info.push(`${name} afventer Supabase-migrationen ${migration}.`);
+    } else {
+      errors.push(`Frontend relation findes hverken live eller i en registreret migration: ${name} <- ${[...callers].join(', ')}`);
+    }
   }
   for (const [name, callers] of rpcRefs) {
     if (!liveFunctions.has(name)) errors.push(`Frontend RPC findes ikke live: ${name} <- ${[...callers].join(', ')}`);

@@ -897,12 +897,15 @@
   if (leaderboardPage) {
     const leaderboardList = $("[data-leaderboard-list]");
     const leaderboardSearch = $("[data-leaderboard-search]");
+    const leaderboardSeason = $("[data-leaderboard-season]");
     const topPlayer = $("[data-top-player]");
     const topPlayerMeta = $("[data-top-player-meta]");
     const leaderboardCount = $("[data-leaderboard-count]");
 
     let leaderboardData = [];
     let activeLeaderboardSearch = "";
+    let activeLeaderboardRequest = 0;
+    let leaderboardLoaded = false;
 
     const getWinCount = (player, series) => {
       if (player.wins && player.wins[series] !== undefined) {
@@ -976,7 +979,7 @@
       if (!filtered.length) {
         leaderboardList.innerHTML = `
           <div class="leaderboard-empty">
-            ${activeLeaderboardSearch ? "Ingen spillere matcher din søgning." : "Der er endnu ingen spillere på leaderboardet."}
+            ${activeLeaderboardSearch ? "Ingen spillere matcher din søgning." : "Der er ingen spillere på ranglisten for denne sæson."}
           </div>
         `;
         return;
@@ -1036,11 +1039,6 @@
             player.avatar_url ||
             null
         }))
-        .sort((a, b) => {
-          const pointsDifference = getLeaderboardPoints(b) - getLeaderboardPoints(a);
-          if (pointsDifference !== 0) return pointsDifference;
-          return String(a.alias || "").localeCompare(String(b.alias || ""), "da");
-        })
         .map((player, index) => ({
           ...player,
           rank: Number(player.rank || player.leaderboard_rank || index + 1)
@@ -1052,27 +1050,45 @@
       if (topPlayerMeta) {
         topPlayerMeta.textContent = firstPlayer
           ? `${firstPlayer.teamName ? `${firstPlayer.teamName} · ` : ""}${getLeaderboardPoints(firstPlayer)} VP`
-          : "Ingen spillere på leaderboardet endnu";
+          : "Ingen spillere i denne sæson";
       }
       if (leaderboardCount) leaderboardCount.textContent = String(leaderboardData.length);
     };
 
     const loadLeaderboard = async () => {
-      try {
-        const dataLayer = await waitForVCLData("getLeaderboard", 8000);
+      const request = ++activeLeaderboardRequest;
+      const seasonId = leaderboardSeason.value;
+      leaderboardLoaded = false;
+      leaderboardData = [];
+      if (topPlayer) topPlayer.textContent = "—";
+      if (topPlayerMeta) topPlayerMeta.textContent = "Henter rangliste...";
+      if (leaderboardCount) leaderboardCount.textContent = "—";
+      leaderboardList.setAttribute("aria-busy", "true");
+      leaderboardList.innerHTML = `
+        <div class="leaderboard-loading leaderboard-state-v2" role="status">
+          <strong>Indlæser leaderboard...</strong>
+        </div>
+      `;
 
-        // Render the core leaderboard as soon as it is available. Team logos and
-        // approved avatars are enrichment data and must not hold the list hostage
-        // on slower mobile connections.
-        const players = await dataLayer.getLeaderboard();
+      try {
+        const dataLayer = await waitForVCLData("getSeasonLeaderboard", 8000);
+        const players = await dataLayer.getSeasonLeaderboard(seasonId);
+        if (request !== activeLeaderboardRequest) return;
+
+        leaderboardLoaded = true;
+        leaderboardList.setAttribute("aria-busy", "false");
         leaderboardData = normalizeLeaderboardData(players);
         updateLeaderboardSummary();
         renderLeaderboard();
+        if (!players.length) return;
 
+        // Historical team details come from the archive, so a transfer or a
+        // renamed team cannot change the archived standings.
         const enrichment = await Promise.allSettled([
-          dataLayer.getTeamIdentities ? dataLayer.getTeamIdentities() : dataLayer.getTeams(),
+          seasonId === "2025-26" ? Promise.resolve([]) : dataLayer.getTeamIdentities(),
           dataLayer.getPlayerAvatarMap ? dataLayer.getPlayerAvatarMap() : Promise.resolve({})
         ]);
+        if (request !== activeLeaderboardRequest) return;
 
         const teams = enrichment[0]?.status === "fulfilled" ? enrichment[0].value : [];
         const avatarMap = enrichment[1]?.status === "fulfilled" ? enrichment[1].value : {};
@@ -1083,34 +1099,30 @@
           renderLeaderboard();
         }
       } catch (error) {
+        if (request !== activeLeaderboardRequest) return;
         console.error("Leaderboard kunne ikke hentes fra Supabase:", error);
-        if (leaderboardList) {
-          leaderboardList.innerHTML = `
-            <div class="leaderboard-empty leaderboard-state-v2">
-              <strong>Kunne ikke hente leaderboard</strong>
-              <span>Prøv at genindlæse siden om et øjeblik.</span>
-            </div>
-          `;
-        }
+        leaderboardLoaded = false;
+        leaderboardList.setAttribute("aria-busy", "false");
+        if (topPlayerMeta) topPlayerMeta.textContent = "Ranglisten er utilgængelig";
+        leaderboardList.innerHTML = `
+          <div class="leaderboard-empty leaderboard-state-v2" role="status">
+            <strong>Kunne ikke hente leaderboard</strong>
+            <button type="button" data-leaderboard-retry>Prøv igen</button>
+          </div>
+        `;
+        $("[data-leaderboard-retry]").addEventListener("click", loadLeaderboard);
       }
     };
-
-    if (leaderboardList) {
-      leaderboardList.innerHTML = `
-        <div class="leaderboard-loading leaderboard-state-v2">
-          <strong>Indlæser leaderboard...</strong>
-          <span>Henter VCL-ranglisten</span>
-        </div>
-      `;
-    }
 
     if (leaderboardSearch) {
       leaderboardSearch.addEventListener("input", () => {
         activeLeaderboardSearch = leaderboardSearch.value.trim().toLowerCase();
-        renderLeaderboard();
+        if (leaderboardLoaded) renderLeaderboard();
       });
     }
 
+    leaderboardSeason.value = "2026-27";
+    leaderboardSeason.addEventListener("change", loadLeaderboard);
     loadLeaderboard();
   }
 
