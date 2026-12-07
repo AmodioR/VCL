@@ -18,7 +18,7 @@ test('season migration keeps legacy data and freezes a reconciled archive', asyn
         championship_wins int, contender_wins int, academy_wins int
       );
       insert into players values
-        (1, 'Alpha', 'Earlier team', 125, 1, 1, 0),
+        (1, 'Zulu', 'Earlier team', 125, 1, 1, 0),
         (2, 'Bravo', null, 50, 0, 0, 1),
         (3, 'Charlie', null, 0, 0, 0, 0);
       create view public_vcl_leaderboard_view as
@@ -66,10 +66,13 @@ test('season migration keeps legacy data and freezes a reconciled archive', asyn
     );
     assert.notEqual(configured, activation);
     await db.exec(configured);
+    await db.exec(read('supabase/migrations/20261207130000_include_zero_point_season_players.sql'));
     const original = [
       { season_id: '2025-26', player_id: 1, leaderboard_rank: 1, points: 100, current_team_name: 'Earlier team', championship_wins: 1, contender_wins: 0, academy_wins: 0 },
       { season_id: '2025-26', player_id: 2, leaderboard_rank: 2, points: 50, current_team_name: null, championship_wins: 0, contender_wins: 0, academy_wins: 1 },
-      { season_id: '2026-27', player_id: 1, leaderboard_rank: 1, points: 25, current_team_name: 'Earlier team', championship_wins: 0, contender_wins: 1, academy_wins: 0 }
+      { season_id: '2026-27', player_id: 1, leaderboard_rank: 1, points: 25, current_team_name: 'Earlier team', championship_wins: 0, contender_wins: 1, academy_wins: 0 },
+      { season_id: '2026-27', player_id: 2, leaderboard_rank: 2, points: 0, current_team_name: null, championship_wins: 0, contender_wins: 0, academy_wins: 0 },
+      { season_id: '2026-27', player_id: 3, leaderboard_rank: 3, points: 0, current_team_name: null, championship_wins: 0, contender_wins: 0, academy_wins: 0 }
     ];
     for (const role of ['anon', 'authenticated']) {
       await db.exec('set role ' + role);
@@ -84,7 +87,7 @@ test('season migration keeps legacy data and freezes a reconciled archive', asyn
     await db.exec(`
       update players set team_name = 'Later team' where id = 1;
       insert into player_point_transactions values
-        (1, 10, 'manual', null, '2026-12-01'),
+        (2, 25, 'manual', null, '2026-12-01'),
         (1, 10, 'tournament', 'tournament:unmatched', '2026-10-01'),
         (1, 10, 'tournament', 'tournament:00000000-0000-0000-0000-000000000003', '2027-10-01'),
         (1, 10, 'tournament', 'tournament:00000000-0000-0000-0000-000000000004', '2026-11-01'),
@@ -94,7 +97,9 @@ test('season migration keeps legacy data and freezes a reconciled archive', asyn
     await db.exec('rollback');
     assert.deepEqual((await standings()).rows, [
       ...original.slice(0, 2),
-      { ...original[2], points: 35, current_team_name: 'Later team' }
+      { ...original[3], leaderboard_rank: 1, points: 25 },
+      { ...original[2], leaderboard_rank: 2, current_team_name: 'Later team' },
+      original[4]
     ]);
   } finally {
     await db.close();

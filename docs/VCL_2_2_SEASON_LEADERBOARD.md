@@ -16,7 +16,8 @@ Ranglisten på websitet åbner på **26/27**. Sæsonvælgeren viser også slutst
    order by season_id, leaderboard_rank;
    ```
 
-5. Åbn websitet fra en lokal HTTP-server. Kontrollér som udlogget bruger, at 26/27 vælges ved åbning, at 25/26 viser den godkendte slutstilling, og at skift tilbage til 26/27 virker. Hvis sæsonen endnu ikke har point eller sejre, skal den vise en tom rangliste. Upload derefter den lokalt afprøvede hjemmeside manuelt via Netlify.
+5. Kør `supabase/migrations/20261207130000_include_zero_point_season_players.sql`. Det viser alle offentlige spillere i 26/27. Spillere uden sæsonpoint vises med 0 point, og spillere med lige mange point sorteres efter alias. Har du allerede aktiveret 26/27, skal du kun køre denne migration.
+6. Åbn websitet fra en lokal HTTP-server. Kontrollér som udlogget bruger, at 26/27 vælges ved åbning, at 25/26 viser den godkendte slutstilling, og at skift tilbage til 26/27 virker. Upload derefter den lokalt afprøvede hjemmeside manuelt via Netlify.
 
 25/26 gemmes som de samlede offentlige point og sejre ved aktivering fratrukket de allerede registrerede 26/27-point og -sejre. Det medtager de importerede historiske tal, som ikke nødvendigvis har et turneringsresultat i den nuværende afregningsmodel. Arkivet gemmer alias og holdoplysninger fra aktiveringstidspunktet. Et allerede gennemført historisk holdskifte kan derfor kun rekonstrueres med en særskilt datakilde.
 
