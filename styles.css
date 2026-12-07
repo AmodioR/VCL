@@ -92,40 +92,37 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
   transform: translateX(-50%);
   width: var(--vcl-header-width);
   z-index: 1000;
-  border: 1px solid rgba(210,232,255,.28);
+  border: 1px solid rgba(255,255,255,.09);
   border-radius: 999px;
-  background: rgba(28,45,68,.94);
+  background: rgba(32,34,38,.96);
   background-clip: padding-box;
   box-shadow:
-    0 12px 36px rgba(3,10,20,.24),
-    0 2px 6px rgba(3,10,20,.15),
-    inset 0 1px 1px rgba(255,255,255,.48),
-    inset 0 -1px 1px rgba(189,220,255,.19),
-    inset 2px 0 5px rgba(207,232,255,.13),
-    inset -2px 0 5px rgba(207,232,255,.10);
+    0 8px 26px rgba(0,0,0,.14),
+    inset 0 1px 1px rgba(255,255,255,.20),
+    inset 0 -1px 1px rgba(255,255,255,.05);
   color-scheme: dark;
   color: #f7fbff;
   transition: background .22s ease, box-shadow .22s ease;
 }
 @supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
   .site-header {
+    /* Clear, neutral glass: let the actual page supply the colour and texture.
+       Modest backdrop dimming protects white navigation text on light pages. */
     background:
-      radial-gradient(ellipse at 12% 0%, rgba(218,237,255,.20), transparent 40%),
-      linear-gradient(180deg, rgba(152,190,235,.12), transparent 48%, rgba(145,188,240,.07)),
-      rgba(29,48,72,.57);
-    backdrop-filter: blur(32px) saturate(1.65);
-    -webkit-backdrop-filter: blur(32px) saturate(1.65);
+      linear-gradient(180deg, rgba(255,255,255,.09), transparent 38%, rgba(255,255,255,.025)),
+      rgba(18,19,21,.18);
+    backdrop-filter: blur(12px) saturate(1.18) brightness(.53);
+    -webkit-backdrop-filter: blur(12px) saturate(1.18) brightness(.53);
   }
   .site-header.is-scrolled {
     background:
-      radial-gradient(ellipse at 12% 0%, rgba(218,237,255,.18), transparent 40%),
-      linear-gradient(180deg, rgba(152,190,235,.12), transparent 48%, rgba(145,188,240,.07)),
-      rgba(29,48,72,.65);
+      linear-gradient(180deg, rgba(255,255,255,.09), transparent 38%, rgba(255,255,255,.025)),
+      rgba(18,19,21,.22);
   }
   /* Respect platform transparency preferences where available. */
   @media (prefers-reduced-transparency: reduce) {
     .site-header, .site-header.is-scrolled {
-      background: #14253c;
+      background: #25272b;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
@@ -309,10 +306,10 @@ p { margin: 0; color: var(--soft); line-height: 1.72; }
     max-height: calc(100dvh - var(--vcl-header-bottom) - 24px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: linear-gradient(145deg, rgba(164,201,245,.13), transparent 60%), #14243a;
-    border: 1px solid rgba(210,232,255,.28);
+    background: linear-gradient(180deg, rgba(255,255,255,.075), transparent 40%), rgba(25,27,30,.97);
+    border: 1px solid rgba(255,255,255,.09);
     border-radius: 26px;
-    box-shadow: 0 16px 34px rgba(3,10,20,.24), inset 0 1px 1px rgba(255,255,255,.32), inset 0 -1px 1px rgba(189,220,255,.15);
+    box-shadow: 0 12px 30px rgba(0,0,0,.20), inset 0 1px 1px rgba(255,255,255,.16);
   }
   .nav-links.open { display: flex; }
   .nav-links a { flex-shrink: 0; min-height: 48px; padding: 0 16px; border-bottom: 1px solid rgba(126,171,222,.09); }

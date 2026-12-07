@@ -111,9 +111,9 @@ html { scrollbar-gutter: stable; }
   overscroll-behavior: contain;
   padding: 8px;
   border-radius: 26px;
-  border: 1px solid rgba(210,232,255,.28);
-  background: linear-gradient(145deg, rgba(164,201,245,.13), transparent 60%), #14243a;
-  box-shadow: 0 22px 54px rgba(0,0,0,.30), inset 0 1px 1px rgba(255,255,255,.32), inset 0 -1px 1px rgba(189,220,255,.15);
+  border: 1px solid rgba(255,255,255,.09);
+  background: linear-gradient(180deg, rgba(255,255,255,.075), transparent 40%), rgba(25,27,30,.97);
+  box-shadow: 0 12px 30px rgba(0,0,0,.20), inset 0 1px 1px rgba(255,255,255,.16);
   backdrop-filter: blur(18px);
 }
 
