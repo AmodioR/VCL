@@ -318,7 +318,7 @@
 
     setMenuOpen(false);
     toggle.addEventListener("click", () => setMenuOpen(!nav.classList.contains("open")));
-    $("[data-nav]", nav).forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
+    $$("[data-nav]", nav).forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
     document.addEventListener("click", (event) => {
       if (!nav.contains(event.target) && !toggle.contains(event.target)) setMenuOpen(false);
     });
