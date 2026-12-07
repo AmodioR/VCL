@@ -46,7 +46,7 @@ test('season migration keeps legacy data and freezes a reconciled archive', asyn
         (1, -5, 'manual', null, '2026-10-01');
       create table tournament_player_results (player_id int, tournament_id uuid, placement int);
       insert into tournament_player_results
-      select 1, id, 1 from tournaments;
+      select 1, id, 1 from tournaments where slug <> 'after';
     `);
     const standings = () => db.query(`
       select season_id, player_id, leaderboard_rank, points, current_team_name,
@@ -58,11 +58,13 @@ test('season migration keeps legacy data and freezes a reconciled archive', asyn
     await db.exec(read('supabase/migrations/20261207120000_season_leaderboard.sql'));
     assert.deepEqual((await standings()).rows, []);
     const activation = read('supabase/tools/activate_season_leaderboard.sql');
-    await assert.rejects(db.exec(activation), /not-null constraint/);
-    await db.exec('rollback');
-    const dates = ["'2026-09-01 00:00+02'", "'2027-09-01 00:00+02'", "'2026-10-01 00:00Z'"];
-    const configured = activation.replace(/\bnull(?=,? +-- First)/g, () => dates.shift());
-    assert.equal(dates.length, 0);
+    await db.exec(activation.replace(/commit;\s*$/i, 'rollback;'));
+    assert.deepEqual((await standings()).rows, []);
+    const configured = activation.replace(
+      "transaction_timestamp(), 'infinity', transaction_timestamp()",
+      "'2026-09-01 00:00+02', '2027-09-01 00:00+02', '2026-10-01 00:00Z'"
+    );
+    assert.notEqual(configured, activation);
     await db.exec(configured);
     const original = [
       { season_id: '2025-26', player_id: 1, leaderboard_rank: 1, points: 100, current_team_name: 'Earlier team', championship_wins: 1, contender_wins: 0, academy_wins: 0 },

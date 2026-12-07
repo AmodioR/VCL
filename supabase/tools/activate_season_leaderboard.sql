@@ -1,15 +1,11 @@
--- Run as postgres after reviewing the season audit and confirming the cutoffs.
--- Replace the three NULL values below with explicitly approved timestamptz values.
+-- Run as postgres before the first 26/27 tournament or points posting.
+-- Activation is the cutover. The season stays open until the league closes it.
 -- The primary key prevents a repeat run from overwriting the final 25/26 archive.
 begin isolation level repeatable read;
 
 insert into public.vcl_leaderboard_season_config
   (season_id, starts_at, ends_at, manual_points_from)
-values ('2026-27',
-        null, -- First instant of 26/27 (inclusive)
-        null, -- First instant after 26/27 (exclusive)
-        null  -- First 26/27 non-tournament ledger posting (inclusive)
-);
+values ('2026-27', transaction_timestamp(), 'infinity', transaction_timestamp());
 
 insert into public.vcl_leaderboard_2025_26_archive (
   player_id, player_slug, alias, points, current_team_id, current_team_name, current_team_slug,
