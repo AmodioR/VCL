@@ -8,7 +8,7 @@
 /* Stable multi-page nav shell: same geometry on every page, with cached visual auth state. */
 html { scrollbar-gutter: stable; }
 
-@media (min-width: 1081px) {
+@media (min-width: 1201px) {
   .site-header .nav {
     grid-template-columns: 126px minmax(0, 1fr) 190px;
   }
@@ -25,6 +25,9 @@ html { scrollbar-gutter: stable; }
   }
 }
 
+@media (min-width: 1201px) and (max-width: 1360px) {
+  .site-header .nav { grid-template-columns: 112px minmax(0, 1fr) 190px; }
+}
 .nav-actions .nav-account-trigger {
   min-height: 40px;
   max-width: 190px;
@@ -101,7 +104,13 @@ html { scrollbar-gutter: stable; }
   top: calc(100% + 10px);
   right: 0;
   width: 248px;
+  z-index: 2;
+  max-height: calc(100vh - var(--vcl-header-bottom) - 24px);
+  max-height: calc(100dvh - var(--vcl-header-bottom) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px;
+  border-radius: 12px;
   border: 1px solid rgba(126,171,222,.2);
   background: rgba(8,14,22,.98);
   box-shadow: 0 22px 54px rgba(0,0,0,.34);
@@ -743,18 +752,21 @@ html { scrollbar-gutter: stable; }
   .account-v4-grid { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 1200px) {
+  .site-header .nav-account-shell { position: static; }
+  .site-header .nav-account-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(280px, 100%);
+  }
+}
 @media (max-width: 720px) {
   .nav-actions .nav-account-trigger {
     max-width: 132px;
     padding-right: 8px;
   }
   .nav-account-trigger__label { max-width: 72px; }
-  .nav-account-menu {
-    position: fixed;
-    top: 66px;
-    right: 14px;
-    width: min(280px, calc(100vw - 28px));
-  }
 
   .account-dashboard-v4 .account-v4-shell { padding: 94px 0 34px; }
   .account-v4-heading { align-items: start; flex-direction: column; margin-bottom: 18px; }

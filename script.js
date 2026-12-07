@@ -306,16 +306,30 @@
   const nav = $(".nav-links");
 
   if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      nav.classList.toggle("open");
-      toggle.classList.toggle("open");
-    });
+    nav.id ||= "vcl-primary-navigation";
+    toggle.setAttribute("aria-controls", nav.id);
 
-    $$("[data-nav]", nav).forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        toggle.classList.remove("open");
-      });
+    const setMenuOpen = (open) => {
+      nav.classList.toggle("open", open);
+      toggle.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Luk menu" : "Åbn menu");
+    };
+
+    setMenuOpen(false);
+    toggle.addEventListener("click", () => setMenuOpen(!nav.classList.contains("open")));
+    $("[data-nav]", nav).forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
+    document.addEventListener("click", (event) => {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia("(min-width: 1201px)").addEventListener("change", (event) => {
+      if (event.matches) setMenuOpen(false);
     });
   }
 
