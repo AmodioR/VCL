@@ -295,6 +295,7 @@
   font-size: 0.88rem;
   font-weight: 800;
   cursor: pointer;
+  border-radius: var(--vcl-radius-control);
 }
 
 .roster-activity-v1__more button:hover {

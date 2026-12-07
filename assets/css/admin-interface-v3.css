@@ -26,7 +26,7 @@
 .admin-v3::before { display: none; }
 .admin-v3 .admin-main-v2 {
   min-height: 100vh;
-  padding-top: 74px;
+  padding-top: var(--vcl-header-clearance);
   color: var(--admin3-ink);
   background:
     radial-gradient(circle at 77% 2%, rgba(23,109,241,.035), transparent 27%),
@@ -42,16 +42,16 @@
 .admin-v3 .admin-app-v2 {
   display: grid;
   grid-template-columns: 208px minmax(0, 1fr);
-  min-height: calc(100vh - 74px);
+  min-height: calc(100vh - var(--vcl-header-clearance));
   border: 0;
 }
 
 /* Rail */
 .admin-v3 .admin-rail-v2 {
   position: sticky;
-  top: 74px;
+  top: var(--vcl-header-clearance);
   align-self: start;
-  min-height: calc(100vh - 74px);
+  min-height: calc(100vh - var(--vcl-header-clearance));
   padding: 26px 18px 24px 0;
   border-right: 1px solid var(--admin3-line);
   background: transparent;
@@ -170,7 +170,7 @@
 
 .admin-v3 .admin-topbar-v2 {
   position: sticky;
-  top: 74px;
+  top: var(--vcl-header-clearance);
   z-index: 24;
   display: flex;
   align-items: center;
@@ -479,7 +479,7 @@
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--admin3-line-strong);
-  border-radius: 5px;
+  border-radius: var(--vcl-radius-control);
   outline: 0;
   color: var(--admin3-ink);
   background: #fff;
@@ -519,7 +519,7 @@
   min-height: 40px;
   padding: 0 16px;
   border: 1px solid var(--admin3-navy);
-  border-radius: 5px;
+  border-radius: var(--vcl-radius-control);
   color: #fff;
   background: var(--admin3-navy);
   font-size: .7rem;
@@ -668,7 +668,7 @@
   min-height: 34px;
   padding: 0 10px;
   border: 1px solid #cfe0f5;
-  border-radius: 4px;
+  border-radius: var(--vcl-radius-control);
   color: var(--admin3-blue);
   background: #fff;
   font-size: .65rem;
@@ -740,7 +740,7 @@
   min-height: 34px;
   padding: 0 12px;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: var(--vcl-radius-control);
   color: #738196;
   background: transparent;
   font-size: .65rem;
@@ -892,7 +892,7 @@
 
 /* Dialog */
 .admin-v3 .admin-delete-dialog__panel {
-  border-radius: 10px;
+  border-radius: var(--vcl-radius-panel);
   border-color: var(--admin3-line);
   background: #fff;
   color: var(--admin3-ink);
@@ -916,7 +916,7 @@
   .admin-v3 .admin-app-v2 { display: block; }
   .admin-v3 .admin-rail-v2 {
     position: sticky;
-    top: 74px;
+    top: var(--vcl-header-clearance);
     z-index: 27;
     min-height: 0;
     padding: 0;
@@ -938,7 +938,7 @@
   }
   .admin-v3 .admin-nav-v2 a.is-active { border-bottom-color: var(--admin3-blue); }
   .admin-v3 .admin-work-v2 { padding-left: 0; }
-  .admin-v3 .admin-topbar-v2 { top: 124px; }
+  .admin-v3 .admin-topbar-v2 { top: calc(var(--vcl-header-clearance) + 50px); }
   .admin-v3 .admin-metrics-v2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .admin-v3 .admin-metrics-v2 a:nth-child(3) { border-left: 0; border-top: 1px solid var(--admin3-line); }
   .admin-v3 .admin-metrics-v2 a:nth-child(4) { border-top: 1px solid var(--admin3-line); }

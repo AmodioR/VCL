@@ -94,7 +94,7 @@
   width: 100%;
   min-height: 48px;
   border: 1px solid rgba(65, 102, 146, .2);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   outline: none;
   color: #16202b;
   background: rgba(255, 255, 255, .82);
@@ -213,7 +213,7 @@
   min-height: 40px;
   padding: 0 14px;
   border: 1px solid rgba(23, 109, 241, .36);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   color: #fff;
   background: #176df1;
   font-size: .69rem;

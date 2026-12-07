@@ -228,6 +228,7 @@
   letter-spacing: .06em;
   text-transform: uppercase;
   cursor: pointer;
+  border-radius: var(--vcl-radius-control);
 }
 
 .tournament-loan-candidate > button {
@@ -258,6 +259,7 @@
   color: #17222d;
   background: #fff;
   outline: none;
+  border-radius: var(--vcl-radius-control);
 }
 
 .tournament-loan-search input:focus {
@@ -315,6 +317,7 @@
   border: 1px solid rgba(93, 130, 171, .24);
   background: #f8fafc;
   box-shadow: 0 28px 90px rgba(4, 13, 24, .32);
+  border-radius: var(--vcl-radius-panel);
 }
 
 .tournament-loan-dialog__panel h2 {
@@ -356,7 +359,7 @@
 .tournament-loan-dialog__panel textarea {
   width: 100%;
   border: 1px solid rgba(25, 74, 126, .18);
-  border-radius: 0;
+  border-radius: var(--vcl-radius-control);
   color: #16212c;
   background: #fff;
 }
@@ -400,6 +403,7 @@
   letter-spacing: .06em;
   text-transform: uppercase;
   cursor: pointer;
+  border-radius: var(--vcl-radius-control);
 }
 
 .tournament-loan-dialog__actions button.is-secondary {
@@ -541,6 +545,7 @@
   letter-spacing: .05em;
   text-transform: uppercase;
   cursor: pointer;
+  border-radius: var(--vcl-radius-control);
 }
 
 .account-loan-invite__actions button.is-secondary {

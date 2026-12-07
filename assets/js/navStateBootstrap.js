@@ -1,4 +1,12 @@
 (() => {
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const syncHeaderScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+    window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+    window.addEventListener("pageshow", syncHeaderScroll);
+    syncHeaderScroll();
+  }
+
   const KEY = "vcl-nav-visual-state-v1";
   const MAX_AGE = 12 * 60 * 60 * 1000;
 
